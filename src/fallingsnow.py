@@ -1,4 +1,5 @@
 import turtle
+import random
 import time
 
 wn = turtle.Screen()
@@ -11,10 +12,18 @@ wn.tracer(0)
 player = turtle.Turtle()
 player.speed(0)
 player.shape("square")
-player.color("blue")
+player.color("red")
 player.penup()
 player.goto(0, -250)
 player.direction = "stop"
+
+#Added snow_balls
+snow_balls = turtle.Turtle()
+snow_balls.speed(0)
+snow_balls.shape("circle")
+snow_balls.color("blue")
+snow_balls.penup()
+snow_balls.goto(0, 250)
 
 canvas = wn.getcanvas()
 canvas.focus_force()
@@ -47,6 +56,24 @@ while True:
         x = player.xcor()
         x += 3
         player.setx(x)
+
+    # Moving snow_balls
+    y = snow_balls.ycor()
+    y -= 3
+    snow_balls.sety(y)
+
+    # Goes off screen
+    if y < -300:
+        x = random.randint(-380, 380)
+        y = random.randint(300, 400)
+        snow_balls.goto(x, y)
+
+    # Collision with Player
+    if snow_balls.distance(player) < 20:
+        x = random.randint(-380, 380)
+        y = random.randint(300, 400)
+        snow_balls.goto(x, y)
+
     wn.update()
     time.sleep(0.01)
 wn.mainloop()
