@@ -71,6 +71,22 @@ def go_left(event=None):
 def go_right(event=None):
     player.direction = "right"
 
+game_over = False
+
+def show_game_over():
+    global game_over
+    game_over = True
+    player.hideturtle()
+    for sb in snow_balls:
+        sb.hideturtle()
+    for c in coals:
+        c.hideturtle()
+    pen.clear()
+    pen.goto(0, 20)
+    pen.write("GAME OVER", align="center", font=("Goudy Stout", 36, "normal"))
+    pen.goto(0, -30)
+    pen.write("Final Score: {}".format(score), align="center", font=("Goudy Stout", 20, "normal"))
+
 canvas.bind("<Left>", go_left)
 canvas.bind("<Right>", go_right)
 canvas.bind("<a>", go_left)
@@ -134,8 +150,15 @@ while True:
             coal.goto(x, y)
             score -= 10
             lives -= 1
+            if lives <= 0:
+                lives = 0
+                show_game_over()
+                break
             pen.clear()
             pen.write("Score: {} Lives: {}".format(score, lives), align="center", font=font)
+    if game_over:
+        wn.update()
+        break
 
     wn.update()
     time.sleep(0.01)
