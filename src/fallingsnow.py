@@ -27,9 +27,21 @@ for _ in range(10):
     snow_ball.shape("circle")
     snow_ball.color("blue")
     snow_ball.penup()
-    snow_ball.goto(0, 250)
+    snow_ball.goto(-100, 250)
     snow_ball.speed = random.randint(1, 4)
     snow_balls.append(snow_ball)
+
+coals = []
+# Added coal
+for _ in range(10):
+    coal = turtle.Turtle()
+    coal.speed(0)
+    coal.shape("circle")
+    coal.color("black")
+    coal.penup()
+    coal.goto(100, 250)
+    coal.speed = random.randint(1, 4)
+    coals.append(coal)
 
 canvas = wn.getcanvas()
 canvas.focus_force()
@@ -80,6 +92,24 @@ while True:
             x = random.randint(-380, 380)
             y = random.randint(300, 400)
             snow_ball.goto(x, y)
+
+    # Moving Coal
+    for coal in coals:
+        y = coal.ycor()
+        y -= coal.speed
+        coal.sety(y)
+
+        # Goes off screen
+        if y < -300:
+            x = random.randint(-380, 380)
+            y = random.randint(300, 400)
+            coal.goto(x, y)
+
+        # Collision with Player
+        if coal.distance(player) < 20:
+            x = random.randint(-380, 380)
+            y = random.randint(300, 400)
+            coal.goto(x, y)
 
     wn.update()
     time.sleep(0.01)
