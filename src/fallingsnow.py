@@ -2,9 +2,13 @@ import turtle
 import random
 import time
 
+score = 0
+lives = 3
+
 wn = turtle.Screen()
 wn.title("Snow Catcher")
 wn.bgcolor("white")
+wn.bgpic("winter background.gif")
 wn.setup(width=800, height=600)
 wn.tracer(0)
 
@@ -42,6 +46,17 @@ for _ in range(10):
     coal.goto(100, 250)
     coal.speed = random.randint(1, 4)
     coals.append(coal)
+
+# Pen
+pen = turtle.Turtle()
+pen.hideturtle()
+pen.speed(0)
+pen.shape("square")
+pen.color("white")
+pen.penup()
+pen.goto(0, 260)
+font = ("Goudy Stout", 24, "normal")
+pen.write("Score: {} Lives: {}".format(score, lives), align="center", font=font)
 
 canvas = wn.getcanvas()
 canvas.focus_force()
@@ -92,6 +107,9 @@ while True:
             x = random.randint(-380, 380)
             y = random.randint(300, 400)
             snow_ball.goto(x, y)
+            score += 10
+            pen.clear()
+            pen.write("Score: {} Lives: {}".format(score, lives), align="center", font=font)
 
     # Moving Coal
     for coal in coals:
@@ -110,6 +128,10 @@ while True:
             x = random.randint(-380, 380)
             y = random.randint(300, 400)
             coal.goto(x, y)
+            score -= 10
+            lives -= 1
+            pen.clear()
+            pen.write("Score: {} Lives: {}".format(score, lives), align="center", font=font)
 
     wn.update()
     time.sleep(0.01)
