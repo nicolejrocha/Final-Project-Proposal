@@ -12,10 +12,14 @@ wn.bgpic("winter background.gif")
 wn.setup(width=800, height=600)
 wn.tracer(0)
 
+wn.register_shape("snowball.gif")
+wn.register_shape("coal.gif")
+wn.register_shape("basket.gif")
+
 #Added player
 player = turtle.Turtle()
 player.speed(0)
-player.shape("square")
+player.shape("basket.gif")
 player.color("red")
 player.penup()
 player.goto(0, -250)
@@ -28,23 +32,23 @@ snow_balls = []
 for _ in range(10): 
     snow_ball = turtle.Turtle()
     snow_ball.speed(0)
-    snow_ball.shape("circle")
+    snow_ball.shape("snowball.gif")
     snow_ball.color("blue")
     snow_ball.penup()
     snow_ball.goto(-100, 250)
-    snow_ball.speed = random.randint(1, 4)
+    snow_ball.speed = random.randint(1, 2)
     snow_balls.append(snow_ball)
 
 coals = []
 # Added coal
-for _ in range(10):
+for _ in range(5):
     coal = turtle.Turtle()
     coal.speed(0)
-    coal.shape("circle")
+    coal.shape("coal.gif")
     coal.color("black")
     coal.penup()
     coal.goto(100, 250)
-    coal.speed = random.randint(1, 4)
+    coal.speed = random.randint(1, 2)
     coals.append(coal)
 
 # Pen
@@ -82,12 +86,12 @@ while True:
     
     if player.direction == "left":
         x = player.xcor()
-        x -= 3
+        x -= 2
         player.setx(x)
 
     if player.direction == "right":
         x = player.xcor()
-        x += 3
+        x += 2
         player.setx(x)
 
     # Moving snow_balls
@@ -103,7 +107,7 @@ while True:
             snow_ball.goto(x, y)
 
         # Collision with Player
-        if snow_ball.distance(player) < 20:
+        if snow_ball.distance(player) < 40:
             x = random.randint(-380, 380)
             y = random.randint(300, 400)
             snow_ball.goto(x, y)
@@ -124,7 +128,7 @@ while True:
             coal.goto(x, y)
 
         # Collision with Player
-        if coal.distance(player) < 20:
+        if coal.distance(player) < 40:
             x = random.randint(-380, 380)
             y = random.randint(300, 400)
             coal.goto(x, y)
