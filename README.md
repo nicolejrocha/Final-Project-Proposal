@@ -2,6 +2,8 @@
 
 https://github.com/nicolejrocha/Final-Project-Proposal.git
 
+https://youtu.be/eYSgf3eW2iQ
+
 **Description**
 This project will create an engaging game where the player will have to avoid and catch falling objects while having a set amount of lives.
 
